@@ -4,34 +4,29 @@ import { MapPin, Calendar, Clock } from "lucide-react";
 
 const INVITATION = {
   couple: {
-    bride: "නෙත්මි",
-    groom: "දිලූක",
-    brideFull: "නෙත්මි ශෙහානි පෙරේරා",
-    groomFull: "දිලූක මධුශාන් ජයසිංහ",
+    bride: "ශෂිකා",
+    groom: "අසංක",
+    brideFull: "ශෂිකා මධුෂාංගි",
+    groomFull: "අසංක සුධීර",
   },
   date: {
-    displayNumeric: "19 . 02 . 2027",
-    displayLong: "වර්ෂ 2027 ක් වූ පෙබරවාරි මස 19 වන දින",
-    countdownTarget: "2027-02-19T10:30:00+05:30",
+    displayNumeric: "18 . 02 . 2027",
+    displayLong: "වර්ෂ 2027 ක් වූ පෙබරවාරි මස 18 වන දින",
+    countdownTarget: "2027-02-18T10:00:00+05:30",
   },
   time: {
-    ceremonyStart: "ප.ව. 10:30",
-    ceremonyEnd: "ප.ව. 3:30",
+    ceremonyStart: "පෙ.ව. 10:00",
+    ceremonyEnd: "ප.ව. 5:00",
     registration: "පෙ.ව. 10:45",
     welcome: "පෙ.ව. 9:30",
   },
   venue: {
-    name: "Cinnamon Life at City of Dreams",
-    city: "Colombo",
-    address: "අංක 01, ජස්ටිස් අක්බාර් මාවත, කොළඹ 02.",
-    image: "/images/venue-cinnamon-life.jpg",
-    mapQuery: "Cinnamon Life at City of Dreams, Colombo",
-    googleMapsLink: "https://www.google.com/maps/search/?api=1&query=Cinnamon%20Life%20at%20City%20of%20Dreams%2C%20Colombo",
+    name: "Leisure Port Restinn",
+    city: "වැල්ලවාය",
+    address: "වැල්ලවාය",
+    mapQuery: "Leisure Port Restinn, Wellawaya",
+    googleMapsLink: "https://www.google.com/maps/search/?api=1&query=Leisure%20Port%20Restinn%2C%20Wellawaya",
   },
-  rsvpContacts: [
-    "Kasun Perera - +94 77 234 5678",
-    "Sachini Jayasinghe - +94 71 345 6789",
-  ],
 } as const;
 
 const backgroundMusic = "/handawaka-various-artists.mp3";
@@ -704,8 +699,8 @@ export default function WeddingInvitation() {
                   <OrnamentDivider className="mb-10" />
 
                   <div className="space-y-5 md:space-y-6 max-w-3xl mx-auto leading-relaxed text-xl md:text-lg">
-                    <p className="text-ink/75">පෙරේරා මහතාගේ සහ එම මහත්මියගේ ආදරණීය දියණිය වන</p>
-                    <h3 className="text-3xl md:text-5xl text-foil leading-snug">නෙත්මි ශෙහානි පෙරේරා</h3>
+                    <p className="text-ink/75">සිරිල් ප්‍රසාද් මහතාගේ සහ ප්‍රේමාවතී මහත්මියගේ ආදරණීය දියණිය වන</p>
+                    <h3 className="text-3xl md:text-5xl text-foil leading-snug">{INVITATION.couple.brideFull}</h3>
 
                     <div className="flex items-center justify-center gap-3 py-1 text-gold/70" aria-hidden="true">
                       <span className="h-px w-10 bg-current" />
@@ -713,8 +708,8 @@ export default function WeddingInvitation() {
                       <span className="h-px w-10 bg-current" />
                     </div>
 
-                    <p className="text-ink/75">ජයසිංහ මහතාගේ සහ එම මහත්මියගේ ආදරණීය පුත් වන</p>
-                    <h3 className="text-3xl md:text-5xl text-foil leading-snug">දිලූක මධුශාන් ජයසිංහ</h3>
+                    <p className="text-ink/75">පුෂ්පකාන්ත මහතාගේ සහ ප්‍රේමලතා මහත්මියගේ ආදරණීය පුත් වන</p>
+                    <h3 className="text-3xl md:text-5xl text-foil leading-snug">{INVITATION.couple.groomFull}</h3>
 
                     <p className="text-ink/75 max-w-2xl mx-auto pt-4 leading-loose">
                       එකිනෙකාගේ ජීවිතයට සදාකාලිකව අතිනත ගන්නා මේ සුන්දර මොහොත, ඔබගේ ආශීර්වාදයෙන් හා සෙනෙහසින් වර්ණවත් කර ගැනීමට අප ආදරයෙන් ඇරයුම් කරන්නෙමු.
@@ -754,7 +749,7 @@ export default function WeddingInvitation() {
                       {
                         icon: Clock,
                         label: "වේලාව",
-                        value: `පෝරුව චාරිත්‍ර ${INVITATION.time.ceremonyStart}ට`,
+                        value: `${INVITATION.time.ceremonyStart} සිට ${INVITATION.time.ceremonyEnd} දක්වා · පෝරුව චාරිත්‍ර ${INVITATION.time.ceremonyStart}ට`,
                       },
                       {
                         icon: MapPin,
@@ -822,17 +817,6 @@ export default function WeddingInvitation() {
                   className="relative w-full paper-card rounded-[2rem] border border-gold/40 shadow-[0_40px_80px_-40px_rgba(138,100,36,0.45)] p-3 md:p-4"
                 >
                   <div className="absolute inset-1.5 md:inset-2 rounded-[1.75rem] border border-gold/20 pointer-events-none" />
-
-                  {/* Venue illustration */}
-                  <div className="relative overflow-hidden rounded-[1.5rem] border border-gold/30 mb-3 md:mb-4 aspect-[4/3] md:aspect-[16/8] bg-ivory">
-                    <img
-                      src={INVITATION.venue.image}
-                      alt={INVITATION.venue.name}
-                      loading="lazy"
-                      className="absolute inset-0 w-full h-full object-cover object-[62%_58%] md:object-[62%_38%] transition-transform duration-[3s] hover:scale-105"
-                    />
-                    <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ivory/80 to-transparent pointer-events-none" />
-                  </div>
 
                   {/* Embedded Google Map */}
                   <div className="relative overflow-hidden rounded-[1.5rem] border border-gold/30 aspect-[4/3] md:aspect-[16/8] bg-gold-pale/40">
@@ -1042,22 +1026,6 @@ export default function WeddingInvitation() {
                   <p className="text-ink/70 text-xl md:text-lg leading-loose max-w-2xl mx-auto">
                     අපගේ ජීවිතයේ නව පරිච්ඡේදය ආරම්භ වන මේ සුන්දර දිනය, ඔබගේ පැමිණීමෙන් තවත් විශේෂ මතකයක් බවට පත්වේවි යැයි අප විශ්වාස කරමු.
                   </p>
-
-                  <div className="mt-12 flex flex-col items-center gap-5 w-full max-w-xl mx-auto">
-                    <p className="text-gold-deep/80 text-lg md:text-base">සම්බන්ධතා</p>
-
-                    <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-5">
-                      {INVITATION.rsvpContacts.map((line) => (
-                        <a
-                          key={line}
-                          href={`tel:${line.split("-").slice(1).join("-").replace(/\s/g, "")}`}
-                          className="font-display text-lg text-ink/80 px-6 py-2.5 rounded-full border border-gold/35 bg-ivory/50 hover:bg-ivory hover:border-gold transition-colors"
-                        >
-                          {line}
-                        </a>
-                      ))}
-                    </div>
-                  </div>
 
                   <div className="mt-16 h-px w-40 gold-hairline" />
                   <p className="mt-6 text-lg text-gold-deep/70">
