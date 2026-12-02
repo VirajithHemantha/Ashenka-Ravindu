@@ -6,8 +6,8 @@ const INVITATION = {
   couple: {
     bride: "ශෂිකා",
     groom: "අසංක",
-    brideFull: "ශෂිකා මධුෂාංගි",
-    groomFull: "අසංක සුධීර",
+    brideFull: "ශෂිකා මධුශානි",
+    groomFull: "අසංක ප්‍රදීප්",
   },
   date: {
     displayNumeric: "18 . 02 . 2027",
@@ -15,8 +15,8 @@ const INVITATION = {
     countdownTarget: "2027-02-18T10:00:00+05:30",
   },
   time: {
-    ceremonyStart: "පෙ.ව. 10:00",
-    ceremonyEnd: "ප.ව. 5:00",
+    ceremonyStart: "පෙ.ව 10.00",
+    ceremonyEnd: "ප.ව 5.00",
     registration: "පෙ.ව. 10:45",
     welcome: "පෙ.ව. 9:30",
   },
@@ -699,7 +699,7 @@ export default function WeddingInvitation() {
                   <OrnamentDivider className="mb-10" />
 
                   <div className="space-y-5 md:space-y-6 max-w-3xl mx-auto leading-relaxed text-xl md:text-lg">
-                    <p className="text-ink/75">සිරිල් ප්‍රසාද් මහතාගේ සහ ප්‍රේමාවතී මහත්මියගේ ආදරණීය දියණිය වන</p>
+                    <p className="text-ink/75">සිරිල් ප්‍රසන්න මහතාගේ සහ අයිරාංගනී මහත්මියගේ ආදරණීය දියණිය වන</p>
                     <h3 className="text-3xl md:text-5xl text-foil leading-snug">{INVITATION.couple.brideFull}</h3>
 
                     <div className="flex items-center justify-center gap-3 py-1 text-gold/70" aria-hidden="true">
@@ -708,7 +708,7 @@ export default function WeddingInvitation() {
                       <span className="h-px w-10 bg-current" />
                     </div>
 
-                    <p className="text-ink/75">පුෂ්පකාන්ත මහතාගේ සහ ප්‍රේමලතා මහත්මියගේ ආදරණීය පුත් වන</p>
+                    <p className="text-ink/75">සුනිල් ප්‍රේමතිලක මහතාගේ සහ පුෂ්පකාන්ති මහත්මියගේ ආදරණීය පුත් වන</p>
                     <h3 className="text-3xl md:text-5xl text-foil leading-snug">{INVITATION.couple.groomFull}</h3>
 
                     <p className="text-ink/75 max-w-2xl mx-auto pt-4 leading-loose">
@@ -749,7 +749,7 @@ export default function WeddingInvitation() {
                       {
                         icon: Clock,
                         label: "වේලාව",
-                        value: `${INVITATION.time.ceremonyStart} සිට ${INVITATION.time.ceremonyEnd} දක්වා · පෝරුව චාරිත්‍ර ${INVITATION.time.ceremonyStart}ට`,
+                        value: `${INVITATION.time.ceremonyStart} සිට ${INVITATION.time.ceremonyEnd} දක්වා · පෝරුවේ චාරිත්‍ර ${INVITATION.time.ceremonyStart}ට`,
                       },
                       {
                         icon: MapPin,
