@@ -483,9 +483,9 @@ export default function WeddingInvitation() {
                   <OrnamentDivider className="my-5" />
 
                   <p className="text-2xl md:text-3xl text-ink/85">
-                    {INVITATION.couple.bride}
-                    <span className="font-display text-gold mx-3">&amp;</span>
                     {INVITATION.couple.groom}
+                    <span className="font-display text-gold mx-3">&amp;</span>
+                    {INVITATION.couple.bride}
                   </p>
 
                   <button
@@ -553,7 +553,7 @@ export default function WeddingInvitation() {
                       transition={{ duration: 2, delay: 1.3, ease: EASE_SILK }}
                       className={`text-4xl md:text-7xl text-foil self-start ${softGlow}`}
                     >
-                      {INVITATION.couple.bride}
+                      {INVITATION.couple.groom}
                     </motion.p>
 
                     <motion.span
@@ -571,7 +571,7 @@ export default function WeddingInvitation() {
                       transition={{ duration: 2, delay: 2, ease: EASE_SILK }}
                       className={`text-4xl md:text-7xl text-foil self-end ${softGlow}`}
                     >
-                      {INVITATION.couple.groom}
+                      {INVITATION.couple.bride}
                     </motion.p>
                   </div>
                 </motion.div>
@@ -652,11 +652,11 @@ export default function WeddingInvitation() {
                     transition={{ delay: 0.7, duration: 1.4, ease: EASE_SILK }}
                     className="mt-[4cqw] flex flex-col items-center"
                   >
-                    <h1 className={`text-[13.5cqw] text-foil leading-[1.12] ${softGlow}`}>{INVITATION.couple.bride}</h1>
+                    <h1 className={`text-[13.5cqw] text-foil leading-[1.12] ${softGlow}`}>{INVITATION.couple.groom}</h1>
 
                     <span className="my-[1.2cqw] text-[6cqw] leading-none text-gold-deep/90">සහ</span>
 
-                    <h1 className={`text-[13.5cqw] text-foil leading-[1.12] ${softGlow}`}>{INVITATION.couple.groom}</h1>
+                    <h1 className={`text-[13.5cqw] text-foil leading-[1.12] ${softGlow}`}>{INVITATION.couple.bride}</h1>
                   </motion.div>
 
                   {/* Date between fine gold rules, finished with a small nelum */}
@@ -710,8 +710,8 @@ export default function WeddingInvitation() {
                   <OrnamentDivider className="mb-10" />
 
                   <div className="space-y-5 md:space-y-6 max-w-3xl mx-auto leading-relaxed text-xl md:text-lg">
-                    <p className="text-ink/75">සිරිල් ප්‍රසන්න මහතාගේ සහ අයිරාංගනී මහත්මියගේ ආදරණීය දියණිය වන</p>
-                    <h3 className="text-3xl md:text-5xl text-foil leading-snug">{INVITATION.couple.brideFull}</h3>
+                    <p className="text-ink/75">සුනිල් ප්‍රේමතිලක මහතාගේ සහ පුෂ්පකාන්ති මහත්මියගේ ආදරණීය පුත් වන</p>
+                    <h3 className="text-3xl md:text-5xl text-foil leading-snug">{INVITATION.couple.groomFull}</h3>
 
                     <div className="flex items-center justify-center gap-3 py-1 text-gold/70" aria-hidden="true">
                       <span className="h-px w-10 bg-current" />
@@ -719,11 +719,11 @@ export default function WeddingInvitation() {
                       <span className="h-px w-10 bg-current" />
                     </div>
 
-                    <p className="text-ink/75">සුනිල් ප්‍රේමතිලක මහතාගේ සහ පුෂ්පකාන්ති මහත්මියගේ ආදරණීය පුත් වන</p>
-                    <h3 className="text-3xl md:text-5xl text-foil leading-snug">{INVITATION.couple.groomFull}</h3>
+                    <p className="text-ink/75">සිරිල් ප්‍රසන්න මහතාගේ සහ අයිරාංගනී මහත්මියගේ ආදරණීය දියණිය වන</p>
+                    <h3 className="text-3xl md:text-5xl text-foil leading-snug">{INVITATION.couple.brideFull}</h3>
 
                     <p className="text-ink/75 max-w-2xl mx-auto pt-4 leading-loose">
-                      එකිනෙකාගේ ජීවිතයට සදාකාලිකව අතිනත ගන්නා මේ සුන්දර මොහොත, ඔබගේ ආශීර්වාදයෙන් හා සෙනෙහසින් වර්ණවත් කර ගැනීමට අප ආදරයෙන් ඇරයුම් කරන්නෙමු.
+                      අප දෙදෙනාගේ මේ සුබ මංගල දිනයේ, ඔබගේ පැමිණීම හා ආශීර්වාදය අපට මහත් ශක්තියක් වනු ඇත. එබැවින් මෙම සුබ අවස්ථාවට සහභාගී වන ලෙස ඔබට ගෞරවයෙන් ආරාධනා කර සිටිමු.
                     </p>
                   </div>
                 </motion.div>
@@ -1047,7 +1047,7 @@ export default function WeddingInvitation() {
 
                   <div className="mt-16 h-px w-40 gold-hairline" />
                   <p className="mt-6 text-lg text-gold-deep/70">
-                    © 2027 {INVITATION.couple.bride} සහ {INVITATION.couple.groom}
+                    © 2027 {INVITATION.couple.groom} සහ {INVITATION.couple.bride}
                   </p>
                   <p className="mt-3 font-display text-base text-gold-deep/70 tracking-wide">
                     Want a beautiful wedding website like this? Create yours with{" "}
