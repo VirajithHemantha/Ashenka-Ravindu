@@ -29,7 +29,7 @@ const INVITATION = {
   },
 } as const;
 
-const backgroundMusic = "/handawaka-various-artists.mp3";
+const backgroundMusic = encodeURI("/FDownload.app-1151405084067537-(64kbps).mp3");
 const googleScriptUrl =
   "https://script.google.com/macros/s/AKfycbx6tVTRxM0Fjc10fR0a35PjSjb9JJN-9F7zDpxyJvVMhdZ3A-_rOkAV8x8Cwpeqfp5NLw/exec";
 
@@ -45,6 +45,8 @@ const PRE_IMAGES = [
 
 const EASE_SILK = [0.16, 1, 0.3, 1] as const;
 const HERO_FRAME = "/images/hero-lotus-frame.jpg";
+const COUPLE_PORTRAIT = "/Sri_Lankan_Wedding_Couple_Portrait-removebg-preview.png";
+const COUPLE_SKETCH = encodeURI("/WhatsApp Image 2026-12-03 at 10.28.20.jpeg");
 
 const LOTUS = {
   arch: "/images/lotus-arch-gold.png",
@@ -453,6 +455,15 @@ export default function WeddingInvitation() {
             </video>
 
             {!hasStarted && (
+              /* Couple portrait as the opening page background */
+              <div
+                className="absolute inset-0 z-[115] bg-no-repeat bg-cover md:bg-contain bg-[position:50%_20%] md:bg-bottom opacity-45 pointer-events-none"
+                style={{ backgroundImage: `url("${COUPLE_PORTRAIT}")` }}
+                aria-hidden="true"
+              />
+            )}
+
+            {!hasStarted && (
               <div className="absolute inset-0 flex flex-col items-center justify-center z-[120] bg-[radial-gradient(ellipse_at_center,rgba(255,250,238,0.72)_0%,rgba(255,250,238,0.35)_45%,transparent_75%)] px-6">
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -854,6 +865,13 @@ export default function WeddingInvitation() {
 
             {/* ---------- SAVE THE DATE ---------- */}
             <section className="relative py-20 md:py-40 bg-cocoa flex flex-col items-center overflow-hidden">
+              {/* Couple sketch as the section background, toned down under a cocoa veil */}
+              <div
+                className="absolute inset-0 bg-cover bg-[position:50%_30%] opacity-60 pointer-events-none"
+                style={{ backgroundImage: `url("${COUPLE_SKETCH}")` }}
+                aria-hidden="true"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-cocoa/80 via-cocoa/70 to-cocoa/90 pointer-events-none" />
               <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(201,162,77,0.18),transparent_60%),radial-gradient(ellipse_at_bottom,rgba(201,162,77,0.12),transparent_60%)] pointer-events-none" />
               <div className="absolute inset-3 md:inset-6 border border-gold-soft/15 pointer-events-none" />
               <div className="absolute inset-4 md:inset-8 border border-gold-soft/10 pointer-events-none" />
