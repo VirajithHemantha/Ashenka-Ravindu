@@ -1,197 +1,313 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from "react";
+import { INVITATION } from "./invitation";
+
+const PREFIXES = ["Mr.", "Mrs.", "Miss", "Mr. & Mrs.", "Family", "Dear"] as const;
+type Prefix = (typeof PREFIXES)[number];
+
+const STORAGE_KEY = "generatedLinks";
 
 interface GeneratedLink {
   id: string;
   prefix: string;
   guestName: string;
+  displayName?: string;
   url: string;
   createdAt: string;
 }
 
+/* "Dear" is only a greeting style: the greeting already says "ආදරණීය", so it adds nothing to the name */
+function buildDisplayName(prefix: string, name: string): string {
+  switch (prefix) {
+    case "Family":
+      return `${name} and Family`;
+    case "Dear":
+      return name;
+    default:
+      return `${prefix} ${name}`;
+  }
+}
+
+function buildLink(displayName: string): string {
+  return `${window.location.origin}/${encodeURIComponent(displayName)}`;
+}
+
+function buildMessage(displayName: string, link: string): string {
+  const { groom, bride } = INVITATION.couple;
+  return [
+    `ආදරණීය ${displayName} ❤️`,
+    "",
+    "අපගේ විවාහ මංගල්‍යයට ඔබට ආදරයෙන් ආරාධනා කරමු 💍",
+    "ආරාධනය සහ සියලු විස්තර 🌐",
+    "",
+    link,
+    "",
+    "ඔබගේ පැමිණීම අපට මහත් සතුටකි.",
+    "",
+    "ආදරයෙන්,",
+    `❤️ ${groom} & ${bride}`,
+  ].join("\n");
+}
+
+function loadLinks(): GeneratedLink[] {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved ? JSON.parse(saved) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveLinks(links: GeneratedLink[]) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(links));
+  } catch {
+    /* storage unavailable: the history just won't persist */
+  }
+}
+
+async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // Fallback for browsers that block the async clipboard API
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand("copy");
+    area.remove();
+    return ok;
+  }
+}
+
 export default function Admin() {
-  const [prefix, setPrefix] = useState('Mr. & Mrs.');
-  const [guestName, setGuestName] = useState('');
+  const [prefix, setPrefix] = useState<Prefix>("Mr.");
+  const [guestName, setGuestName] = useState("");
+  const [generated, setGenerated] = useState<{ displayName: string; link: string; message: string } | null>(null);
   const [links, setLinks] = useState<GeneratedLink[]>([]);
-  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
-    const saved = localStorage.getItem('generatedLinks');
-    if (saved) {
-      setLinks(JSON.parse(saved));
-    }
+    setLinks(loadLinks());
   }, []);
 
-  const prefixes = [
-    'Mr. & Mrs.',
-    'Mr.',
-    'Mrs.',
-    'Ms.',
-    'Miss',
-    'Dr. & Mrs.',
-    'Dr.',
-    'Prof.',
-    'Rev.',
-    'To'
-  ];
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(null), 2000);
+    return () => clearTimeout(t);
+  }, [toast]);
+
+  const name = guestName.trim().replace(/\s+/g, " ");
+  const previewName = name ? buildDisplayName(prefix, name) : "";
 
   const handleGenerate = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!guestName.trim()) return;
+    if (!name) return;
 
-    const fullName = `${prefix} ${guestName.trim()}`;
-    const baseUrl = window.location.origin;
-    const url = `${baseUrl}/?to=${encodeURIComponent(fullName)}`;
-    
-    const newLink: GeneratedLink = {
+    const displayName = buildDisplayName(prefix, name);
+    const link = buildLink(displayName);
+    setGenerated({ displayName, link, message: buildMessage(displayName, link) });
+
+    const entry: GeneratedLink = {
       id: crypto.randomUUID(),
       prefix,
-      guestName: guestName.trim(),
-      url,
-      createdAt: new Date().toLocaleString('en-GB', { 
-        day: '2-digit', 
-        month: '2-digit', 
-        year: 'numeric', 
-        hour: '2-digit', 
-        minute: '2-digit' 
+      guestName: name,
+      displayName,
+      url: link,
+      createdAt: new Date().toLocaleString("en-GB", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
       }),
     };
-
-    const newLinks = [newLink, ...links];
-    setLinks(newLinks);
-    localStorage.setItem('generatedLinks', JSON.stringify(newLinks));
-    setGuestName('');
+    const next = [entry, ...links.filter((l) => l.url !== link)];
+    setLinks(next);
+    saveLinks(next);
   };
 
-  const handleCopy = async (link: GeneratedLink) => {
-    try {
-      await navigator.clipboard.writeText(link.url);
-      setCopiedId(link.id);
-      setTimeout(() => setCopiedId(null), 2000);
-    } catch (err) {
-      console.error('Failed to copy', err);
-    }
+  // Editing the inputs makes the generated link stale, so copying waits for a new one
+  const updatePrefix = (value: Prefix) => {
+    setPrefix(value);
+    setGenerated(null);
+  };
+  const updateName = (value: string) => {
+    setGuestName(value);
+    setGenerated(null);
+  };
+
+  const copy = async (text: string, label: string) => {
+    setToast((await copyText(text)) ? label : "Copy failed, please copy manually");
   };
 
   const handleDelete = (id: string) => {
-    const newLinks = links.filter(l => l.id !== id);
-    setLinks(newLinks);
-    localStorage.setItem('generatedLinks', JSON.stringify(newLinks));
+    const next = links.filter((l) => l.id !== id);
+    setLinks(next);
+    saveLinks(next);
   };
 
+  const entryMessage = (l: GeneratedLink) =>
+    buildMessage(l.displayName ?? buildDisplayName(l.prefix, l.guestName), l.url);
+
+  const inputClass =
+    "w-full bg-ivory border border-gold/40 rounded-xl px-4 py-3 text-ink focus:outline-none focus:ring-2 focus:ring-gold/25 focus:border-gold transition-all";
+  const secondaryBtn =
+    "flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-gold/50 bg-ivory text-gold-deep font-semibold transition-colors hover:bg-gold-pale/50 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-ivory";
+
   return (
-    <div className="min-h-screen bg-slate-50 py-12 px-4 font-sans">
-      <div className="max-w-3xl mx-auto space-y-8">
-        
-        {/* Generator Card */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
-          <h1 className="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-2">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-emerald-600">
-              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-            </svg>
-            LINK GENERATOR
-          </h1>
+    // The site locks html/body scrolling (the invitation scrolls inside <main>), so this page scrolls itself
+    <div className="h-[100dvh] overflow-y-auto overscroll-contain bg-paper py-10 md:py-14 px-4 font-sans text-ink">
+      <div className="max-w-2xl mx-auto space-y-6">
+        <header className="text-center">
+          <p className="text-sm tracking-[0.25em] uppercase text-gold-deep/70">Admin</p>
+          <h1 className="mt-1 text-2xl md:text-3xl font-bold text-ink">Invitation Link Generator</h1>
+          <p className="mt-1 text-ink/60">
+            {INVITATION.couple.groom} &amp; {INVITATION.couple.bride}
+          </p>
+        </header>
 
-          <form onSubmit={handleGenerate} className="space-y-5">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              <div className="space-y-2">
-                <label className="text-sm font-semibold text-slate-600">Select Prefix</label>
-                <select
-                  value={prefix}
-                  onChange={(e) => setPrefix(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all appearance-none"
-                >
-                  {prefixes.map(p => (
-                    <option key={p} value={p}>{p}</option>
-                  ))}
-                </select>
-              </div>
+        {/* Generator */}
+        <form onSubmit={handleGenerate} className="bg-ivory/80 rounded-2xl border border-gold/30 shadow-sm p-5 md:p-7 space-y-5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <label className="space-y-2 block">
+              <span className="text-sm font-semibold text-ink/70">Select Prefix</span>
+              <select value={prefix} onChange={(e) => updatePrefix(e.target.value as Prefix)} className={inputClass}>
+                {PREFIXES.map((p) => (
+                  <option key={p} value={p}>
+                    {p}
+                  </option>
+                ))}
+              </select>
+            </label>
 
-              <div className="space-y-2 md:col-span-2">
-                <label className="text-sm font-semibold text-slate-600">Guest Name</label>
-                <input
-                  type="text"
-                  placeholder="e.g. John Doe"
-                  value={guestName}
-                  onChange={(e) => setGuestName(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all placeholder:text-slate-400"
-                  required
-                />
-              </div>
-            </div>
+            <label className="space-y-2 block sm:col-span-2">
+              <span className="text-sm font-semibold text-ink/70">Guest Name</span>
+              <input
+                type="text"
+                placeholder="e.g. Sanjaya"
+                value={guestName}
+                onChange={(e) => updateName(e.target.value)}
+                className={`${inputClass} placeholder:text-ink/35`}
+                required
+              />
+            </label>
+          </div>
 
+          {previewName && (
+            <p className="text-sm text-ink/60">
+              Shown as: <span className="font-semibold text-gold-deep">{previewName}</span>
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={!name}
+            className="w-full btn-gold text-ivory font-semibold py-3.5 rounded-xl active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            Generate Link
+          </button>
+
+          <div className="flex flex-col sm:flex-row gap-3">
             <button
-              type="submit"
-              className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3.5 rounded-xl transition-colors shadow-sm active:scale-[0.99] flex justify-center items-center gap-2"
+              type="button"
+              disabled={!generated}
+              onClick={() => generated && copy(generated.link, "Link copied!")}
+              className={secondaryBtn}
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="12" y1="5" x2="12" y2="19"></line>
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-              </svg>
-              Generate Link
+              Copy Link Only
             </button>
-          </form>
-        </div>
+            <button
+              type="button"
+              disabled={!generated}
+              onClick={() => generated && copy(generated.message, "Message copied!")}
+              className={secondaryBtn}
+            >
+              Copy Full Message
+            </button>
+          </div>
+        </form>
 
-        {/* Generated Links List */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
-          <h2 className="text-lg font-bold text-slate-800 mb-6 flex items-center gap-2">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-slate-400">
-              <circle cx="12" cy="12" r="10"></circle>
-              <polyline points="12 6 12 12 16 14"></polyline>
-            </svg>
-            Recently Generated Links
-          </h2>
-
-          {links.length === 0 ? (
-            <div className="text-center py-10 text-slate-400 text-sm">
-              No links generated yet.
+        {/* Result + message preview */}
+        {generated && (
+          <section className="bg-ivory/80 rounded-2xl border border-gold/30 shadow-sm p-5 md:p-7 space-y-5">
+            <div>
+              <h2 className="text-sm font-semibold text-ink/70 mb-2">Generated Link</h2>
+              <a
+                href={generated.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block break-all rounded-xl bg-gold-pale/40 border border-gold/30 px-4 py-3 text-gold-deep font-medium hover:underline"
+              >
+                {generated.link}
+              </a>
             </div>
-          ) : (
-            <div className="space-y-4">
-              {links.map((link) => (
-                <div key={link.id} className="group flex flex-col md:flex-row md:items-center justify-between p-4 rounded-xl border border-slate-100 bg-slate-50/50 hover:border-slate-200 transition-colors gap-4">
-                  <div className="min-w-0">
-                    <p className="font-medium text-slate-800 truncate">
-                      {link.prefix} {link.guestName}
-                    </p>
-                    <p className="text-xs text-slate-500 mt-1">
-                      {link.createdAt.replace(',', '')}
-                    </p>
-                  </div>
+            <div>
+              <h2 className="text-sm font-semibold text-ink/70 mb-2">Message Preview</h2>
+              <pre className="whitespace-pre-wrap break-words rounded-xl bg-white/70 border border-gold/20 px-4 py-4 font-sans text-ink leading-relaxed">
+                {generated.message}
+              </pre>
+            </div>
+          </section>
+        )}
 
+        {/* History */}
+        <section className="bg-ivory/80 rounded-2xl border border-gold/30 shadow-sm p-5 md:p-7">
+          <h2 className="text-lg font-bold text-ink mb-4">Recently Generated</h2>
+          {links.length === 0 ? (
+            <p className="text-center py-6 text-ink/45 text-sm">No links generated yet.</p>
+          ) : (
+            <ul className="space-y-3">
+              {links.map((l) => (
+                <li
+                  key={l.id}
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border border-gold/20 bg-white/60"
+                >
+                  <div className="min-w-0">
+                    <p className="font-semibold text-ink truncate">{l.displayName ?? `${l.prefix} ${l.guestName}`}</p>
+                    <p className="text-xs text-ink/50 mt-0.5">{l.createdAt.replace(",", "")}</p>
+                  </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <button
-                      onClick={() => handleCopy(link)}
-                      className="flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2 bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-medium rounded-lg transition-colors"
+                      onClick={() => copy(l.url, "Link copied!")}
+                      className="px-3 py-2 text-sm font-medium rounded-lg border border-gold/40 text-gold-deep hover:bg-gold-pale/50"
                     >
-                      {copiedId === link.id ? (
-                        <>
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-emerald-500"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                          Copied!
-                        </>
-                      ) : (
-                        <>
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-slate-400"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                          Copy
-                        </>
-                      )}
+                      Link
                     </button>
-                    
                     <button
-                      onClick={() => handleDelete(link.id)}
-                      className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors"
-                      title="Delete link"
+                      onClick={() => copy(entryMessage(l), "Message copied!")}
+                      className="px-3 py-2 text-sm font-medium rounded-lg border border-gold/40 text-gold-deep hover:bg-gold-pale/50"
                     >
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                      Message
+                    </button>
+                    <button
+                      onClick={() => handleDelete(l.id)}
+                      title="Delete"
+                      aria-label="Delete"
+                      className="px-2.5 py-2 text-sm rounded-lg text-ink/40 hover:text-red-600 hover:bg-red-50"
+                    >
+                      ✕
                     </button>
                   </div>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
-        </div>
+        </section>
+      </div>
 
+      {/* Toast */}
+      <div
+        role="status"
+        aria-live="polite"
+        className={`fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-2.5 rounded-full bg-ink text-ivory text-sm shadow-lg transition-all duration-300 ${
+          toast ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
+        }`}
+      >
+        {toast}
       </div>
     </div>
   );

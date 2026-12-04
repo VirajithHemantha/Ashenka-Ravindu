@@ -2,36 +2,11 @@ import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MapPin, Calendar, Clock } from "lucide-react";
 
-const INVITATION = {
-  couple: {
-    bride: "ශෂිකා",
-    groom: "අසංක",
-    brideFull: "ශෂිකා මධුශානි",
-    groomFull: "අසංක ප්‍රදීප්",
-  },
-  date: {
-    displayNumeric: "18 . 02 . 2027",
-    displayLong: "වර්ෂ 2027 ක් වූ පෙබරවාරි මස 18 වන දින",
-    countdownTarget: "2027-02-18T10:00:00+05:30",
-  },
-  time: {
-    ceremonyStart: "පෙ.ව 10.00",
-    ceremonyEnd: "ප.ව 5.00",
-    registration: "පෙ.ව. 10:45",
-    welcome: "පෙ.ව. 9:30",
-  },
-  venue: {
-    name: "Leisure Port Restinn",
-    city: "වැල්ලවාය",
-    address: "වැල්ලවාය",
-    mapQuery: "Leisure Port Restinn, Wellawaya",
-    googleMapsLink: "https://www.google.com/maps/search/?api=1&query=Leisure%20Port%20Restinn%2C%20Wellawaya",
-  },
-} as const;
+import { INVITATION } from "./invitation";
 
 const backgroundMusic = encodeURI("/FDownload.app-1151405084067537-(64kbps).mp3");
 const googleScriptUrl =
-  "https://script.google.com/macros/s/AKfycbx6tVTRxM0Fjc10fR0a35PjSjb9JJN-9F7zDpxyJvVMhdZ3A-_rOkAV8x8Cwpeqfp5NLw/exec";
+  "https://script.google.com/macros/s/AKfycbwfWUiTxBgSfIZN4gOBoMgQPzcT3JziV3RbC2Ezp3P1gT2oKoz27ubbh3JM34AZ0rPpGA/exec";
 
 const preImagePath = (fileName: string) => `/pre/${fileName.replaceAll(" ", "%20")}`;
 
@@ -322,6 +297,21 @@ export function Gallery() {
 /*  Page                                                               */
 /* ------------------------------------------------------------------ */
 
+/* Guest name from the personalised link: /{name} (or the older ?to={name}) */
+function readGuestName(): string | null {
+  const fromQuery = new URLSearchParams(window.location.search).get("to");
+  if (fromQuery?.trim()) return fromQuery.trim();
+
+  const segment = window.location.pathname.replace(/^\/+|\/+$/g, "");
+  if (!segment || segment.includes("/") || /\.html?$/i.test(segment)) return null;
+
+  try {
+    return decodeURIComponent(segment).trim() || null;
+  } catch {
+    return null;
+  }
+}
+
 const softGlow = "drop-shadow-[0_2px_14px_rgba(255,248,230,0.95)]";
 
 export default function WeddingInvitation() {
@@ -330,8 +320,7 @@ export default function WeddingInvitation() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasAttemptedAutoplay, setHasAttemptedAutoplay] = useState(false);
 
-  const searchParams = new URLSearchParams(window.location.search);
-  const guestName = searchParams.get("to");
+  const guestName = readGuestName();
 
   const [rsvpForm, setRsvpForm] = useState({
     name: "",
@@ -685,6 +674,14 @@ export default function WeddingInvitation() {
                 className="relative px-6 flex flex-col items-center text-center"
               >
                 <OrnamentDivider className="mb-5" />
+                {guestName && (
+                  <div className="mb-6 flex flex-col items-center gap-2">
+                    <p className="text-3xl md:text-4xl text-foil leading-snug">{guestName}</p>
+                    <p className="text-ink/80 text-xl md:text-lg leading-loose max-w-md">
+                      අපගේ විවාහ මංගල දිනය අප සමඟ සැමරීමට ඔබට ආදරයෙන් ආරාධනා කරමු.
+                    </p>
+                  </div>
+                )}
                 <p className="text-ink/75 text-xl md:text-lg leading-loose max-w-md">
                   අපගේ ජීවිතයේ අතිශය සුන්දර හා අමතක නොවන මොහොත ඔබ සමඟ බෙදා ගැනීමට අප සතුටින් බලාපොරොත්තු වෙමු!
                 </p>
