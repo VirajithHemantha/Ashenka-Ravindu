@@ -15,7 +15,7 @@ interface GeneratedLink {
   createdAt: string;
 }
 
-/* "Dear" is only a greeting style: the greeting already says "ආදරණීය", so it adds nothing to the name */
+/* "Dear" is only a greeting style: the message already starts with "Dear", so it adds nothing to the name */
 function buildDisplayName(prefix: string, name: string): string {
   switch (prefix) {
     case "Family":
@@ -32,19 +32,17 @@ function buildLink(displayName: string): string {
 }
 
 function buildMessage(displayName: string, link: string): string {
-  const { groom, bride } = INVITATION.couple;
+  const { first, second } = INVITATION.couple;
   return [
-    `ආදරණීය ${displayName} ❤️`,
+    `Dear ${displayName},`,
     "",
-    "අපගේ විවාහ මංගල්‍යයට ඔබට ආදරයෙන් ආරාධනා කරමු 💍",
-    "ආරාධනය සහ සියලු විස්තර 🌐",
+    `With joy in our hearts, we invite you to celebrate the wedding of ${first} & ${second} 💍`,
     "",
+    "Please open your invitation here:",
     link,
     "",
-    "ඔබගේ පැමිණීම අපට මහත් සතුටකි.",
-    "",
-    "ආදරයෙන්,",
-    `❤️ ${groom} & ${bride}`,
+    "With love,",
+    `${first} & ${second}`,
   ].join("\n");
 }
 
@@ -166,7 +164,7 @@ export default function Admin() {
           <p className="text-sm tracking-[0.25em] uppercase text-gold-deep/70">Admin</p>
           <h1 className="mt-1 text-2xl md:text-3xl font-bold text-ink">Invitation Link Generator</h1>
           <p className="mt-1 text-ink/60">
-            {INVITATION.couple.groom} &amp; {INVITATION.couple.bride}
+            {INVITATION.couple.first} &amp; {INVITATION.couple.second}
           </p>
         </header>
 

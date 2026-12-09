@@ -1,27 +1,29 @@
 /* Wedding details shared by the invitation and the /admin link generator */
 export const INVITATION = {
   couple: {
-    bride: "ශෂිකා",
-    groom: "අසංක",
-    brideFull: "ශෂිකා මධුශානි",
-    groomFull: "අසංක ප්‍රදීප්",
+    first: "Ashenka",
+    second: "Ravindu",
+    monogram: ["A", "R"],
   },
+  /* each family is printed on two lines */
+  parents: [
+    ["(Late) Mr. Ajith De Silva", "& Mrs. Renuka De Silva"],
+    ["Mr. Priyantha Jayakody", "& Mrs. Niranjanie Jayakody"],
+  ],
   date: {
-    displayNumeric: "18 . 02 . 2027",
-    displayLong: "වර්ෂ 2027 ක් වූ පෙබරවාරි මස 18 වන දින",
-    countdownTarget: "2027-02-18T10:00:00+05:30",
+    weekday: "Friday",
+    day: "15",
+    daySuffix: "th",
+    monthYear: "January 2027",
   },
-  time: {
-    ceremonyStart: "පෙ.ව 10.00",
-    ceremonyEnd: "ප.ව 5.00",
-    registration: "පෙ.ව. 10:45",
-    welcome: "පෙ.ව. 9:30",
+  ceremony: {
+    time: "4.00 PM",
+    place: "St. Mary's Church, Bambalapitiya",
   },
-  venue: {
-    name: "Leisure Port Restinn",
-    city: "වැල්ලවාය",
-    address: "වැල්ලවාය",
-    mapQuery: "Leisure Port Restinn, Wellawaya",
-    googleMapsLink: "https://www.google.com/maps/search/?api=1&query=Leisure%20Port%20Restinn%2C%20Wellawaya",
+  reception: {
+    time: "7.00 PM",
+    hall: "Grand Ballroom",
+    venue: "Hilton Colombo",
   },
+  rsvp: "Ashenka 077 123 0730 · Ravindu 077 966 0377",
 } as const;

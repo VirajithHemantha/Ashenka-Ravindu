@@ -1,0 +1,539 @@
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cinzel:wght@400;500&display=swap");
+
+:root {
+  --brown: #3b2219;
+  --brown-light: #43271d;
+  --lining: #17110e;
+  --paper: #faf5f2;
+  --ink: #3b2219;
+  --serif-display: "Bodoni Moda", "Didot", "Times New Roman", serif;
+  --serif-caps: "Cinzel", "Trajan Pro", "Times New Roman", serif;
+}
+
+.scene {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2svh;
+  padding: 3svh 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #77706b 0%, #5f5955 55%, #4b4643 100%);
+  color: #f3ece7;
+  font-family: var(--serif-caps);
+}
+
+/* ---------- Greeting & footer ---------- */
+
+.greeting {
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  min-height: 3.2em;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.greeting-name {
+  font-size: clamp(14px, 2.2svh, 18px);
+}
+.greeting-sub {
+  font-size: clamp(10px, 1.5svh, 12px);
+  opacity: 0.75;
+  margin-top: 0.4em;
+}
+
+.footer {
+  min-height: 2.4em;
+  position: relative;
+  z-index: 10;
+}
+.link-btn {
+  font-family: var(--serif-caps) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: clamp(10px, 1.5svh, 12px);
+  color: #f3ece7;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(243, 236, 231, 0.4);
+  padding: 0.4em 0.2em;
+  cursor: pointer;
+}
+.pulse {
+  animation: pulse 2.2s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* ---------- Envelope ---------- */
+
+.envelope {
+  --w: min(84vw, 440px, 50svh);
+  position: relative;
+  width: var(--w);
+  height: calc(var(--w) * 1.45);
+}
+
+.env-body {
+  position: absolute;
+  inset: 0;
+}
+
+.env-back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--brown);
+  border-radius: 4px;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55), 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+/* dark lining visible at the mouth of the envelope */
+.env-back::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3.2%;
+  background: var(--lining);
+  border-radius: 4px 4px 0 0;
+}
+
+.env-flap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 60%;
+}
+.env-flap-shape {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.28));
+}
+.env-flap-shape path {
+  fill: var(--brown-light);
+  stroke: rgba(255, 255, 255, 0.07);
+  stroke-width: 0.4;
+  vector-effect: non-scaling-stroke;
+}
+
+.env-seal {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  font-size: calc(var(--w) * 0.2);
+}
+
+.env-pocket {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: 22%;
+  z-index: 3;
+  background: var(--brown);
+  border-radius: calc(var(--w) * 0.06) calc(var(--w) * 0.06) 4px 4px;
+  box-shadow: 0 -6px 14px -6px rgba(0, 0, 0, 0.45);
+}
+.env-pocket-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.env-pocket-lines path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.env-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+/* ---------- Monogram ---------- */
+
+.monogram {
+  position: relative;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 11;
+  display: inline-block;
+  width: 1.05em;
+  height: 1.25em;
+  font-family: var(--serif-display);
+  color: #f6efea;
+  line-height: 1;
+}
+.monogram-a {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 0.82em;
+}
+.monogram-r {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  font-size: 0.82em;
+}
+
+/* ---------- Card ---------- */
+
+.card {
+  position: absolute;
+  left: 5%;
+  top: 3%;
+  width: 90%;
+  height: 92%;
+  container-type: size;
+  background: var(--brown);
+  padding: 2.2%;
+  border-radius: 2px;
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.5);
+}
+
+.card-paper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif-caps);
+  text-transform: uppercase;
+}
+
+.big-letter,
+.big-amp {
+  position: absolute;
+  font-family: var(--serif-display);
+  font-weight: 400;
+  line-height: 0.78;
+  color: var(--ink);
+  user-select: none;
+  /* low optical size keeps the hairlines visible at display sizes */
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 11;
+}
+.big-a {
+  left: 5%;
+  top: 0;
+  font-size: 34cqw;
+}
+.big-r {
+  left: 6%;
+  bottom: -2cqw;
+  font-size: 34cqw;
+}
+.big-amp {
+  right: 7%;
+  top: 51cqh;
+  font-size: 30cqw;
+  transform: translateY(-50%);
+}
+
+.card-parents,
+.card-details {
+  position: absolute;
+  right: 5%;
+  text-align: right;
+  font-size: 2.75cqw;
+  letter-spacing: 0.03em;
+  line-height: 1.75;
+}
+.card-parents {
+  top: 5cqh;
+  max-width: 62%;
+  font-size: 2.9cqw;
+  line-height: 1.55;
+}
+.card-parents p {
+  white-space: nowrap;
+}
+.card-parents .card-small {
+  font-size: 0.78em;
+  white-space: normal;
+  margin: 0.35em 0;
+  line-height: 1.5;
+}
+.card-guest {
+  font-family: var(--serif-display);
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 11;
+  text-transform: none;
+  font-style: italic;
+  font-size: 1.55em;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  white-space: normal !important;
+  margin: 0.1em 0 0.2em;
+}
+.card-details {
+  bottom: 7.5cqh;
+  font-size: 3.1cqw;
+  line-height: 1.85;
+}
+.card-details sup {
+  font-size: 0.6em;
+}
+.card-venue {
+  font-size: 5cqw;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+}
+
+.card-names {
+  position: absolute;
+  left: 6%;
+  top: 41cqh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--serif-caps);
+  font-weight: 400;
+  font-size: 8cqw;
+  letter-spacing: 0.12em;
+  line-height: 1.35;
+}
+.card-names-amp {
+  font-family: var(--serif-display);
+  font-size: 0.8em;
+  letter-spacing: 0;
+}
+
+.card-rsvp {
+  position: absolute;
+  right: 5%;
+  bottom: 2.4cqh;
+  text-align: right;
+  white-space: nowrap;
+  font-family: var(--serif-caps) !important;
+  text-transform: uppercase;
+  font-size: 2.2cqw;
+  letter-spacing: 0.03em;
+  line-height: 1.6;
+  color: var(--ink);
+  background: none;
+  border: none;
+  padding: 0;
+}
+.card-rsvp:not(:disabled) {
+  cursor: pointer;
+}
+.card-rsvp-link {
+  font-size: 1.25em;
+  letter-spacing: 0.12em;
+  border-bottom: 1px solid currentColor;
+}
+
+/* ---------- Footer actions ---------- */
+
+.footer-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2svh;
+}
+.rsvp-btn,
+.rsvp-submit {
+  font-family: var(--serif-caps) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: clamp(11px, 1.6svh, 13px);
+  padding: 0.9em 2.6em 0.9em 2.9em;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.2s, color 0.2s, opacity 0.2s;
+}
+.rsvp-btn {
+  color: var(--brown);
+  background: var(--paper);
+  border: 1px solid var(--paper);
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.5);
+}
+.rsvp-btn:hover {
+  background: transparent;
+  color: var(--paper);
+}
+
+/* ---------- RSVP sheet ---------- */
+
+.rsvp-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(30, 24, 21, 0.6);
+  backdrop-filter: blur(3px);
+}
+.rsvp-sheet {
+  width: min(100%, 400px);
+  max-height: 100%;
+  overflow-y: auto;
+  background: var(--brown);
+  padding: 8px;
+  border-radius: 2px;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+}
+.rsvp-paper {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 34px 28px 30px;
+  text-align: center;
+  font-family: var(--serif-caps);
+}
+.rsvp-close {
+  position: absolute;
+  top: 6px;
+  right: 12px;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--ink);
+  background: none;
+  border: none;
+  cursor: pointer;
+  opacity: 0.7;
+}
+.rsvp-title {
+  font-family: var(--serif-display);
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 11;
+  font-weight: 400;
+  font-size: 44px;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+.rsvp-sub {
+  margin-top: 10px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.rsvp-form {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+}
+.rsvp-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.rsvp-input {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 18px;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(59, 34, 25, 0.35);
+  border-radius: 0;
+  padding: 6px 2px;
+  outline: none;
+}
+.rsvp-input:focus {
+  border-bottom-color: var(--ink);
+}
+.rsvp-choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.rsvp-option {
+  font-family: var(--serif-caps) !important;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 12px 6px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid rgba(59, 34, 25, 0.35);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.rsvp-option.is-active {
+  background: var(--brown);
+  border-color: var(--brown);
+  color: var(--paper);
+}
+.rsvp-error {
+  font-size: 12px;
+  color: #9b2c1f;
+  text-align: center;
+}
+.rsvp-submit {
+  margin-top: 4px;
+  align-self: center;
+  color: var(--paper);
+  background: var(--brown);
+  border: 1px solid var(--brown);
+}
+.rsvp-submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.rsvp-done {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 18px;
+}
+.rsvp-thanks {
+  font-family: var(--serif-caps);
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-size: 14px;
+}
+
+/* ---------- Music toggle ---------- */
+
+.music-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 40;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 236, 231, 0.45);
+  background: rgba(59, 34, 25, 0.55);
+  cursor: pointer;
+}
+.music-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #f3ece7;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
