@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
 
-const SCRIPT_URL = import.meta.env.VITE_GOOGLE_SCRIPT_URL;
+import { INVITATION } from "./invitation";
+
+const SCRIPT_URL: string = INVITATION.rsvpScriptUrl || import.meta.env.VITE_GOOGLE_SCRIPT_URL || "";
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -40,9 +42,13 @@ export default function RsvpForm({
           name: name.trim(),
           attending,
           guests: attending === "yes" ? guests : "0",
+          invitee: defaultName,
+          userAgent: navigator.userAgent,
         }),
       });
       if (!res.ok) throw new Error(String(res.status));
+      const data = (await res.json().catch(() => ({ ok: true }))) as { ok?: boolean };
+      if (data.ok === false) throw new Error("rejected");
       setStatus("success");
     } catch {
       setError("Something went wrong. Please try again.");

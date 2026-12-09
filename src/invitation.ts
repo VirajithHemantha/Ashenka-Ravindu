@@ -25,5 +25,7 @@ export const INVITATION = {
     hall: "Grand Ballroom",
     venue: "Hilton Colombo",
   },
+  /* Google Apps Script web app URL (ends with /exec) — see scripts/rsvp-apps-script.gs */
+  rsvpScriptUrl: "https://script.google.com/macros/s/AKfycbxWCDGmM1v7rHFva-_e-znBL3qptN1jDmWVNnjZ_CX7ecyRO6PAj4klHDD1DZ1g0A/exec",
   rsvp: "Ashenka 077 123 0730 · Ravindu 077 966 0377",
 } as const;
