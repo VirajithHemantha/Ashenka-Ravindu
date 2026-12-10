@@ -40,57 +40,17 @@ function Monogram({ className = "" }: { className?: string }) {
 function Card({ guestName, onRsvp }: { guestName: string | null; onRsvp?: () => void }) {
   const { couple, parents, date, ceremony, reception, rsvp } = INVITATION;
   return (
-    <div className="card-paper">
-      <span className="big-letter big-a" aria-hidden="true">{couple.monogram[0]}</span>
-      <span className="big-letter big-r" aria-hidden="true">{couple.monogram[1]}</span>
-      <span className="big-amp" aria-hidden="true">&amp;</span>
-
-      <div className="card-parents">
-        <p>{parents[0][0]}</p>
-        <p>{parents[0][1]}</p>
-        <p className="card-small">together with</p>
-        <p>{parents[1][0]}</p>
-        <p>{parents[1][1]}</p>
-        {guestName ? (
-          <>
-            <p className="card-small">request the pleasure of the company of</p>
-            <p className="card-guest">{guestName}</p>
-          </>
-        ) : (
-          <p className="card-small">request the pleasure of your presence</p>
-        )}
-        <p className="card-small">to celebrate the marriage of their children</p>
-      </div>
-
-      <h1 className="card-names">
-        <span>{couple.first}</span>
-        <span className="card-names-amp">&amp;</span>
-        <span>{couple.second}</span>
-      </h1>
-
-      <div className="card-details">
-        <p>
-          {date.weekday}, {date.day}
-          <sup>{date.daySuffix}</sup> {date.monthYear}
-        </p>
-        <p>Ceremony – {ceremony.time}</p>
-        <p>{ceremony.place}</p>
-        <p>Reception – {reception.time}</p>
-        <p>At {reception.hall}</p>
-        <p className="card-venue">{reception.venue}</p>
-      </div>
-
+    <div className="card-paper card-image">
+      <img src="/images/invitation-card.png" alt={`${INVITATION.couple.first} & ${INVITATION.couple.second} wedding invitation`} draggable={false} />
+      {guestName && <span className="sr-only">Dear {guestName}</span>}
       <button
         type="button"
-        className="card-rsvp"
+        className="card-rsvp-hit"
         onClick={onRsvp}
         disabled={!onRsvp}
         tabIndex={onRsvp ? 0 : -1}
-      >
-        <span className="card-rsvp-link">RSVP here</span>
-        <br />
-        {rsvp}
-      </button>
+        aria-label="RSVP"
+      />
     </div>
   );
 }
@@ -179,7 +139,7 @@ export default function WeddingInvitation() {
 
         <motion.div
           className="envelope"
-          animate={done || !opened ? { y: "0%", scale: 1 } : { y: "23%", scale: 0.78 }}
+          animate={{ y: "0%", scale: 1 }}
           transition={{ duration: 0.9, ease: EASE }}
         >
           {/* Envelope body: slides away once the card is out */}
@@ -200,7 +160,7 @@ export default function WeddingInvitation() {
                 <path d="M0,0 H100 V30 L57,92 Q50,101 43,92 L0,30 Z" />
               </svg>
               <motion.div
-                className="env-seal"
+                className="env-seal wax-seal"
                 animate={{ opacity: opened ? 0 : 1 }}
                 transition={{ duration: 0.25 }}
               >
@@ -210,7 +170,7 @@ export default function WeddingInvitation() {
 
             <div className="env-pocket">
               <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="env-pocket-lines">
-                <path d="M0,100 L50,46 L100,100 M2.5,3 V100 M97.5,3 V100" />
+                <path d="M0,100 L50,52 L100,100" />
               </svg>
             </div>
           </motion.div>
@@ -223,7 +183,7 @@ export default function WeddingInvitation() {
               done
                 ? { y: "0%", scale: 1.06 }
                 : stage === 2
-                  ? { y: "-58%", scale: 1 }
+                  ? { y: "-22%", scale: 1 }
                   : { y: "0%", scale: 1 }
             }
             transition={

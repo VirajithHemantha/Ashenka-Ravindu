@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cinzel:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap");
 
 :root {
   --brown: #3b2219;
@@ -536,4 +537,116 @@
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* ---------- Card as the printed design image ---------- */
+.card:has(.card-image) { padding: 0; background: none; }
+.card-image img { display: block; width: 100%; height: 100%; object-fit: fill; user-select: none; }
+.card-rsvp-hit { position: absolute; left: 38%; right: 4%; top: 90%; height: 6%; background: none; border: 0; cursor: pointer; }
+.card-rsvp-hit:disabled { cursor: default; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---------- Cream & gold envelope with brown wax seal ---------- */
+.envelope {
+  --env-paper: #e9d8c6;
+  --env-paper-dark: #dcc5ad;
+  --gold: #c7a46a;
+  --floral: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220' fill='none' stroke='%23c7a46a' stroke-opacity='.18' stroke-width='1.1'%3E%3Cpath d='M20 200C60 150 70 100 130 60S200 20 210 10'/%3E%3Cpath d='M70 140c-20-6-30 4-28 18 14 2 26-6 28-18zM100 95c-4-20 6-30 20-28 0 14-8 26-20 28zM150 50c10-16 24-18 32-8-8 10-22 14-32 8z'/%3E%3Cg transform='translate(60 60)'%3E%3Ccircle r='5'/%3E%3Cpath d='M0-6C-8-22 8-22 0-6M6 0C22-8 22 8 6 0M0 6C8 22-8 22 0 6M-6 0C-22 8-22-8-6 0'/%3E%3C/g%3E%3Cg transform='translate(170 150) scale(.8)'%3E%3Ccircle r='5'/%3E%3Cpath d='M0-6C-8-22 8-22 0-6M6 0C22-8 22 8 6 0M0 6C8 22-8 22 0 6M-6 0C-22 8-22-8-6 0'/%3E%3C/g%3E%3C/svg%3E");
+}
+.env-back,
+.env-pocket {
+  background:
+    var(--floral) 0 0 / 55% auto,
+    radial-gradient(circle at 30% 20%, #f3e6d8, var(--env-paper) 55%, var(--env-paper-dark));
+}
+.env-back::before { background: #cdb397; }
+.env-pocket { border-top: 1px solid var(--gold); }
+.env-flap-shape path {
+  fill: #e4d1bd;
+  stroke: var(--gold);
+  stroke-width: 1.4;
+}
+.env-pocket-lines path {
+  stroke: var(--gold);
+  stroke-opacity: 0.8;
+  stroke-width: 1.4;
+}
+.env-script {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12%;
+  margin: 0;
+  text-align: center;
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: "Great Vibes", cursive;
+  font-size: calc(var(--w) * 0.075);
+  line-height: 1.15;
+  color: #8a6a45;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* wax seal in our logo colours: deep brown wax, cream AR */
+.wax-seal {
+  top: 88%;
+  width: calc(var(--w) * 0.3);
+  height: calc(var(--w) * 0.3);
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--w) * 0.12);
+  border-radius: 47% 53% 50% 50% / 52% 48% 53% 47%;
+  background: radial-gradient(circle at 35% 30%, #6b4433, var(--brown) 55%, #24140e);
+  box-shadow:
+    inset 0 0 0 calc(var(--w) * 0.018) #4a2c20,
+    inset 0 0 0 calc(var(--w) * 0.024) rgba(0, 0, 0, 0.25),
+    inset 3px 4px 8px rgba(255, 255, 255, 0.18),
+    inset -4px -5px 10px rgba(0, 0, 0, 0.45),
+    0 6px 14px rgba(0, 0, 0, 0.4);
+}
+.wax-seal::before {
+  content: "";
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  border: 1px solid rgba(250, 245, 242, 0.35);
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.4);
+}
+.wax-seal .monogram {
+  color: #efe3d6;
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.45), 1px 1px 0 rgba(255, 255, 255, 0.15);
+}
+.env-pocket {
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  box-shadow: none;
+}
+.env-back { border-radius: 4px; outline: 1px solid rgba(199, 164, 106, 0.6); outline-offset: -6px; }
+.env-back::before { display: none; }
+.env-flap-shape { filter: drop-shadow(0 4px 5px rgba(90, 60, 30, 0.25)); }
+
+/* dark brown envelope */
+.envelope { --env-paper: #4a2c20; --env-paper-dark: #2e1a12; }
+.env-back,
+.env-pocket {
+  background:
+    var(--floral) 0 0 / 55% auto,
+    radial-gradient(circle at 30% 20%, #5a3727, var(--env-paper) 55%, var(--env-paper-dark));
+}
+.env-flap-shape path { fill: #43271d; }
+.env-flap-shape { filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45)); }
+.env-script { color: #d9b77e; text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5); }
+.wax-seal {
+  box-shadow:
+    0 0 0 2px #c7a46a,
+    inset 0 0 0 calc(var(--w) * 0.018) #4a2c20,
+    inset 3px 4px 8px rgba(255, 255, 255, 0.18),
+    inset -4px -5px 10px rgba(0, 0, 0, 0.45),
+    0 6px 14px rgba(0, 0, 0, 0.5);
+}
+
+/* no floral pattern */
+.env-back,
+.env-pocket {
+  background: radial-gradient(circle at 30% 20%, #5a3727, var(--env-paper) 55%, var(--env-paper-dark));
 }
