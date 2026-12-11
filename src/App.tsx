@@ -27,13 +27,23 @@ function readGuestName(): string | null {
   }
 }
 
-function Monogram({ className = "" }: { className?: string }) {
-  const [a, r] = INVITATION.couple.monogram;
+function Monogram() {
   return (
-    <span className={`monogram ${className}`} aria-hidden="true">
-      <span className="monogram-a">{a}</span>
-      <span className="monogram-r">{r}</span>
-    </span>
+    <svg className="monogram" viewBox="360 88 390 546" aria-hidden="true">
+      {/* hairlines: left leg of the A, shared crossbar, bowl of the R */}
+      <path
+        d="M500 108 L394 392 M422 323 H635 C738 323 738 471 635 471 H550"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="7"
+      />
+      {/* A: thick right leg and serifs */}
+      <path d="M503 90 L515 108 L604 372 Q613 397 641 401 V406 H574 V401 Q592 397 586 378 L490 122 Z" />
+      <path d="M392 384 L402 386 Q402 397 413 401 V406 H363 V401 Q385 398 392 384 Z" />
+      {/* R: stem and leg */}
+      <path d="M510 320 H552 V596 Q553 618 572 625 V631 H506 V625 Q524 618 525 596 V346 Q525 328 510 326 Z" />
+      <path d="M602 470 H630 L690 575 Q712 615 747 626 V631 Q712 633 690 606 Z" />
+    </svg>
   );
 }
 
@@ -157,10 +167,10 @@ export default function WeddingInvitation() {
               transition={{ duration: 0.9, ease: EASE }}
             >
               <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="env-flap-shape">
-                <path d="M0,0 H100 V30 L57,92 Q50,101 43,92 L0,30 Z" />
+                <path d="M0,0 H100 L51.5,97 Q50,100 48.5,97 Z" />
               </svg>
               <motion.div
-                className="env-seal wax-seal"
+                className="env-seal gold-monogram"
                 animate={{ opacity: opened ? 0 : 1 }}
                 transition={{ duration: 0.25 }}
               >
@@ -170,7 +180,7 @@ export default function WeddingInvitation() {
 
             <div className="env-pocket">
               <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="env-pocket-lines">
-                <path d="M0,100 L50,52 L100,100" />
+                <path d="M0,100 L50,59 L100,100" />
               </svg>
             </div>
           </motion.div>

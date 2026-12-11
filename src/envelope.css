@@ -170,27 +170,10 @@
 /* ---------- Monogram ---------- */
 
 .monogram {
-  position: relative;
-  font-optical-sizing: none;
-  font-variation-settings: "opsz" 11;
-  display: inline-block;
-  width: 1.05em;
+  display: block;
   height: 1.25em;
-  font-family: var(--serif-display);
-  color: #f6efea;
-  line-height: 1;
-}
-.monogram-a {
-  position: absolute;
-  left: 0;
-  top: 0;
-  font-size: 0.82em;
-}
-.monogram-r {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  font-size: 0.82em;
+  width: auto;
+  fill: currentColor;
 }
 
 /* ---------- Card ---------- */
@@ -587,35 +570,6 @@
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
-/* wax seal in our logo colours: deep brown wax, cream AR */
-.wax-seal {
-  top: 88%;
-  width: calc(var(--w) * 0.3);
-  height: calc(var(--w) * 0.3);
-  display: grid;
-  place-items: center;
-  font-size: calc(var(--w) * 0.12);
-  border-radius: 47% 53% 50% 50% / 52% 48% 53% 47%;
-  background: radial-gradient(circle at 35% 30%, #6b4433, var(--brown) 55%, #24140e);
-  box-shadow:
-    inset 0 0 0 calc(var(--w) * 0.018) #4a2c20,
-    inset 0 0 0 calc(var(--w) * 0.024) rgba(0, 0, 0, 0.25),
-    inset 3px 4px 8px rgba(255, 255, 255, 0.18),
-    inset -4px -5px 10px rgba(0, 0, 0, 0.45),
-    0 6px 14px rgba(0, 0, 0, 0.4);
-}
-.wax-seal::before {
-  content: "";
-  position: absolute;
-  inset: 16%;
-  border-radius: 50%;
-  border: 1px solid rgba(250, 245, 242, 0.35);
-  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.4);
-}
-.wax-seal .monogram {
-  color: #efe3d6;
-  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.45), 1px 1px 0 rgba(255, 255, 255, 0.15);
-}
 .env-pocket {
   border-top: none;
   border-radius: 0 0 4px 4px;
@@ -625,28 +579,39 @@
 .env-back::before { display: none; }
 .env-flap-shape { filter: drop-shadow(0 4px 5px rgba(90, 60, 30, 0.25)); }
 
-/* dark brown envelope */
-.envelope { --env-paper: #4a2c20; --env-paper-dark: #2e1a12; }
+/* dark chocolate envelope (Murobond "Dark Chocolate") */
+.envelope { --env-paper: #271816; --env-paper-dark: #211411; }
 .env-back,
 .env-pocket {
   background:
     var(--floral) 0 0 / 55% auto,
-    radial-gradient(circle at 30% 20%, #5a3727, var(--env-paper) 55%, var(--env-paper-dark));
+    radial-gradient(circle at 30% 20%, #2b1b18, var(--env-paper) 55%, var(--env-paper-dark));
 }
-.env-flap-shape path { fill: #43271d; }
+.env-flap-shape path { fill: #271816; }
 .env-flap-shape { filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45)); }
 .env-script { color: #d9b77e; text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5); }
-.wax-seal {
-  box-shadow:
-    0 0 0 2px #c7a46a,
-    inset 0 0 0 calc(var(--w) * 0.018) #4a2c20,
-    inset 3px 4px 8px rgba(255, 255, 255, 0.18),
-    inset -4px -5px 10px rgba(0, 0, 0, 0.45),
-    0 6px 14px rgba(0, 0, 0, 0.5);
-}
 
 /* no floral pattern */
 .env-back,
 .env-pocket {
-  background: radial-gradient(circle at 30% 20%, #5a3727, var(--env-paper) 55%, var(--env-paper-dark));
+  background: radial-gradient(circle at 30% 20%, #2b1b18, var(--env-paper) 55%, var(--env-paper-dark));
 }
+
+/* X-fold envelope: dark fold lines, gold AR letters, no gold borders */
+.env-back { outline: none; }
+.env-pocket {
+  top: 0;
+  border-radius: 4px;
+  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+}
+.env-flap-shape path,
+.env-pocket-lines path {
+  stroke: #0b0504;
+  stroke-opacity: 1;
+  stroke-width: 1.4;
+}
+.gold-monogram {
+  top: 64%;
+  font-size: calc(var(--w) * 0.17);
+}
+.gold-monogram .monogram { color: #d4ae6a; }
