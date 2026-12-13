@@ -27,5 +27,5 @@ export const INVITATION = {
   },
   /* Google Apps Script web app URL (ends with /exec) — see scripts/rsvp-apps-script.gs */
   rsvpScriptUrl: "https://script.google.com/macros/s/AKfycby20pFiievEmKkqqWJMKgIWUS9vTB_pihC5L1usF4YD0GBai5hd1KzG2Irj7y4vlGc/exec",
-  rsvp: "Ashenka 077 123 0730 · Ravindu 077 966 0377",
+  rsvp: "Ashenka 077 125 0730 · Ravindu 077 966 0577",
 } as const;

@@ -80,11 +80,6 @@
   height: calc(var(--w) * 1.45);
 }
 
-.env-body {
-  position: absolute;
-  inset: 0;
-}
-
 .env-back {
   position: absolute;
   inset: 0;
@@ -132,30 +127,6 @@
   top: 42%;
   transform: translate(-50%, -50%);
   font-size: calc(var(--w) * 0.2);
-}
-
-.env-pocket {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  top: 22%;
-  z-index: 3;
-  background: var(--brown);
-  border-radius: calc(var(--w) * 0.06) calc(var(--w) * 0.06) 4px 4px;
-  box-shadow: 0 -6px 14px -6px rgba(0, 0, 0, 0.45);
-}
-.env-pocket-lines {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.env-pocket-lines path {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.08);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
 }
 
 .env-hit {
@@ -525,7 +496,7 @@
 /* ---------- Card as the printed design image ---------- */
 .card:has(.card-image) { padding: 0; background: none; }
 .card-image img { display: block; width: 100%; height: 100%; object-fit: fill; user-select: none; }
-.card-rsvp-hit { position: absolute; left: 38%; right: 4%; top: 90%; height: 6%; background: none; border: 0; cursor: pointer; }
+.card-rsvp-hit { position: absolute; left: 38%; right: 4%; top: 92.5%; height: 5%; background: none; border: 0; cursor: pointer; }
 .card-rsvp-hit:disabled { cursor: default; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
@@ -536,22 +507,15 @@
   --gold: #c7a46a;
   --floral: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220' fill='none' stroke='%23c7a46a' stroke-opacity='.18' stroke-width='1.1'%3E%3Cpath d='M20 200C60 150 70 100 130 60S200 20 210 10'/%3E%3Cpath d='M70 140c-20-6-30 4-28 18 14 2 26-6 28-18zM100 95c-4-20 6-30 20-28 0 14-8 26-20 28zM150 50c10-16 24-18 32-8-8 10-22 14-32 8z'/%3E%3Cg transform='translate(60 60)'%3E%3Ccircle r='5'/%3E%3Cpath d='M0-6C-8-22 8-22 0-6M6 0C22-8 22 8 6 0M0 6C8 22-8 22 0 6M-6 0C-22 8-22-8-6 0'/%3E%3C/g%3E%3Cg transform='translate(170 150) scale(.8)'%3E%3Ccircle r='5'/%3E%3Cpath d='M0-6C-8-22 8-22 0-6M6 0C22-8 22 8 6 0M0 6C8 22-8 22 0 6M-6 0C-22 8-22-8-6 0'/%3E%3C/g%3E%3C/svg%3E");
 }
-.env-back,
-.env-pocket {
+.env-back {
   background:
     var(--floral) 0 0 / 55% auto,
     radial-gradient(circle at 30% 20%, #f3e6d8, var(--env-paper) 55%, var(--env-paper-dark));
 }
 .env-back::before { background: #cdb397; }
-.env-pocket { border-top: 1px solid var(--gold); }
 .env-flap-shape path {
   fill: #e4d1bd;
   stroke: var(--gold);
-  stroke-width: 1.4;
-}
-.env-pocket-lines path {
-  stroke: var(--gold);
-  stroke-opacity: 0.8;
   stroke-width: 1.4;
 }
 .env-script {
@@ -570,19 +534,13 @@
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
-.env-pocket {
-  border-top: none;
-  border-radius: 0 0 4px 4px;
-  box-shadow: none;
-}
 .env-back { border-radius: 4px; outline: 1px solid rgba(199, 164, 106, 0.6); outline-offset: -6px; }
 .env-back::before { display: none; }
 .env-flap-shape { filter: drop-shadow(0 4px 5px rgba(90, 60, 30, 0.25)); }
 
 /* dark chocolate envelope (Murobond "Dark Chocolate") */
 .envelope { --env-paper: #271816; --env-paper-dark: #211411; }
-.env-back,
-.env-pocket {
+.env-back {
   background:
     var(--floral) 0 0 / 55% auto,
     radial-gradient(circle at 30% 20%, #2b1b18, var(--env-paper) 55%, var(--env-paper-dark));
@@ -592,26 +550,43 @@
 .env-script { color: #d9b77e; text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5); }
 
 /* no floral pattern */
-.env-back,
-.env-pocket {
+.env-back {
   background: radial-gradient(circle at 30% 20%, #2b1b18, var(--env-paper) 55%, var(--env-paper-dark));
 }
 
 /* X-fold envelope: dark fold lines, gold AR letters, no gold borders */
 .env-back { outline: none; }
-.env-pocket {
-  top: 0;
-  border-radius: 4px;
-  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
-}
-.env-flap-shape path,
-.env-pocket-lines path {
+.env-flap-shape path {
   stroke: #0b0504;
   stroke-opacity: 1;
   stroke-width: 1.4;
 }
 .gold-monogram {
-  top: 64%;
+  top: 38.4%;
   font-size: calc(var(--w) * 0.17);
 }
 .gold-monogram .monogram { color: #d4ae6a; }
+
+/* four flaps, each drawn over the full envelope and hinged on its own edge */
+.env-flap {
+  height: 100%;
+  pointer-events: none;
+}
+.env-flap-shape path { fill: #271816; }
+
+/* reserve room for the RSVP buttons so the envelope does not jump when they appear */
+.footer {
+  min-height: calc(1.2svh + 5.6em);
+}
+
+/* guest name written on the dotted line of the printed card */
+.card-guest-line {
+  position: absolute;
+  left: 47.6%;
+  right: 5.6%;
+  bottom: 76.7%;
+  text-align: center;
+  white-space: nowrap;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}

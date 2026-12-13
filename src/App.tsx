@@ -5,12 +5,24 @@ import { INVITATION } from "./invitation";
 import RsvpForm from "./Rsvp";
 import "./envelope.css";
 
-/* 0 = sealed, 1 = flap opening, 2 = card rising, 3 = card out in front */
-type Stage = 0 | 1 | 2 | 3;
+/* 0 = sealed, 1 = four flaps folding open, 2 = card presented in the middle */
+type Stage = 0 | 1 | 2;
 
 const EASE = [0.65, 0, 0.35, 1] as const;
-const SONG = "/music/a-thousand-years.mp3";
+const SONG = "/music/river-flows-in-you.mp3";
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
+
+/* Four flaps meeting at the centre of the X; each one hinges on its own edge.
+   Listed bottom layer first: the sides lie under the bottom flap, the top flap closes over all. */
+const FLAPS = [
+  { side: "left", path: "M0,0 L50.5,59 L0,100 Z", origin: { originX: 0, originY: 0.5 }, rotate: { rotateY: -180 }, z: 3, delay: 0.75 },
+  { side: "right", path: "M100,0 L49.5,59 L100,100 Z", origin: { originX: 1, originY: 0.5 }, rotate: { rotateY: 180 }, z: 3, delay: 0.75 },
+  { side: "bottom", path: "M0,100 L50,58.5 L100,100 Z", origin: { originX: 0.5, originY: 1 }, rotate: { rotateX: -180 }, z: 4, delay: 0.4 },
+  { side: "top", path: "M0,0 H100 L51.5,58.2 Q50,60 48.5,58.2 Z", origin: { originX: 0.5, originY: 0 }, rotate: { rotateX: 180 }, z: 5, delay: 0 },
+];
+const FLAP_TIME = 1.1;
+/* once fully open, the envelope fades out and leaves only the card */
+const ENVELOPE_FADE = { duration: 0.8, ease: "easeInOut" } as const;
 
 /* Guest name from the personalised link: /{name} (or ?to={name}) */
 function readGuestName(): string | null {
@@ -48,11 +60,14 @@ function Monogram() {
 }
 
 function Card({ guestName, onRsvp }: { guestName: string | null; onRsvp?: () => void }) {
-  const { couple, parents, date, ceremony, reception, rsvp } = INVITATION;
   return (
     <div className="card-paper card-image">
-      <img src="/images/invitation-card.png" alt={`${INVITATION.couple.first} & ${INVITATION.couple.second} wedding invitation`} draggable={false} />
-      {guestName && <span className="sr-only">Dear {guestName}</span>}
+      <img src="/images/invitation-card.png?v=2" alt={`${INVITATION.couple.first} & ${INVITATION.couple.second} wedding invitation`} draggable={false} />
+      {guestName && (
+        <p className="card-guest-line" style={{ fontSize: `${Math.min(3.4, 58 / guestName.length)}cqw` }}>
+          {guestName}
+        </p>
+      )}
       <button
         type="button"
         className="card-rsvp-hit"
@@ -97,8 +112,7 @@ export default function WeddingInvitation() {
     if (audio.current?.paused) playMusic();
     setStage(1);
     timers.current = [
-      window.setTimeout(() => setStage(2), 900),
-      window.setTimeout(() => setStage(3), 2300),
+      window.setTimeout(() => setStage(2), 2000),
     ];
   };
 
@@ -109,7 +123,7 @@ export default function WeddingInvitation() {
   };
 
   const opened = stage >= 1;
-  const done = stage === 3;
+  const done = stage === 2;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -152,58 +166,52 @@ export default function WeddingInvitation() {
           animate={{ y: "0%", scale: 1 }}
           transition={{ duration: 0.9, ease: EASE }}
         >
-          {/* Envelope body: slides away once the card is out */}
           <motion.div
-            className="env-body"
-            animate={done ? { y: "115%", opacity: 0 } : { y: "0%", opacity: 1 }}
-            transition={{ duration: done ? 0.8 : 0, ease: [0.5, 0, 0.75, 0] }}
-          >
-            <div className="env-back" />
+            className="env-back"
+            initial={false}
+            animate={{ opacity: done ? 0 : 1 }}
+            transition={ENVELOPE_FADE}
+          />
 
-            <motion.div
-              className="env-flap"
-              style={{ originY: 0, transformPerspective: 1400, zIndex: stage >= 2 ? 0 : 4 }}
-              animate={{ rotateX: opened ? 180 : 0 }}
-              transition={{ duration: 0.9, ease: EASE }}
-            >
-              <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="env-flap-shape">
-                <path d="M0,0 H100 L51.5,97 Q50,100 48.5,97 Z" />
-              </svg>
-              <motion.div
-                className="env-seal gold-monogram"
-                animate={{ opacity: opened ? 0 : 1 }}
-                transition={{ duration: 0.25 }}
-              >
-                <Monogram />
-              </motion.div>
-            </motion.div>
-
-            <div className="env-pocket">
-              <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="env-pocket-lines">
-                <path d="M0,100 L50,59 L100,100" />
-              </svg>
-            </div>
-          </motion.div>
-
-          {/* The card: rises out of the pocket, then comes to the front */}
+          {/* The card lies in the middle; the flaps fold away from it on all four sides */}
           <motion.div
             className="card"
             style={{ zIndex: done ? 6 : 2 }}
-            animate={
-              done
-                ? { y: "0%", scale: 1.06 }
-                : stage === 2
-                  ? { y: "-22%", scale: 1 }
-                  : { y: "0%", scale: 1 }
-            }
-            transition={
-              done
-                ? { duration: 1.2, ease: EASE_OUT }
-                : { duration: stage === 2 ? 1.2 : 0, ease: EASE }
-            }
+            animate={{ scale: done ? 1.06 : 1 }}
+            transition={{ duration: done ? 1.1 : 0, ease: EASE_OUT }}
           >
             <Card guestName={guestName} onRsvp={done ? () => setRsvpOpen(true) : undefined} />
           </motion.div>
+
+          {FLAPS.map(({ side, path, origin, rotate, z, delay }) => (
+            <motion.div
+              key={side}
+              className="env-flap"
+              style={{ ...origin, transformPerspective: 1400, zIndex: z }}
+              initial={false}
+              animate={{ rotateX: 0, rotateY: 0, ...(opened && rotate), opacity: done ? 0 : 1 }}
+              transition={{ duration: FLAP_TIME, ease: EASE, delay: opened ? delay : 0, opacity: ENVELOPE_FADE }}
+            >
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="env-flap-shape">
+                {/* turns to the lighter inside colour as it passes edge-on */}
+                <motion.path
+                  d={path}
+                  initial={false}
+                  animate={{ fill: opened ? "#3a2621" : "#271816" }}
+                  transition={{ duration: 0.1, delay: (opened ? delay : 0) + FLAP_TIME / 2 - 0.05 }}
+                />
+              </svg>
+              {side === "top" && (
+                <motion.div
+                  className="env-seal gold-monogram"
+                  animate={{ opacity: opened ? 0 : 1 }}
+                  transition={{ duration: 0.25, delay: opened ? 0.2 : 0.6 }}
+                >
+                  <Monogram />
+                </motion.div>
+              )}
+            </motion.div>
+          ))}
 
           {stage === 0 && (
             <button type="button" className="env-hit" onClick={open} aria-label="Open the invitation" />
@@ -212,8 +220,8 @@ export default function WeddingInvitation() {
 
         <motion.div
           className="footer"
-          animate={{ opacity: stage === 1 || stage === 2 ? 0 : 1 }}
-          transition={{ duration: 0.5, delay: done ? 1 : 0 }}
+          animate={{ opacity: stage === 1 ? 0 : 1 }}
+          transition={{ duration: 0.5, delay: done ? 0.6 : 0 }}
         >
           {done ? (
             <div className="footer-actions">
