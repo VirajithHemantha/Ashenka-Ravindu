@@ -9,7 +9,7 @@ import "./envelope.css";
 type Stage = 0 | 1 | 2;
 
 const EASE = [0.65, 0, 0.35, 1] as const;
-const SONG = "/music/river-flows-in-you.mp3";
+const SONG = "/music/river-flows-in-you-45s.mp3";
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
 /* Four flaps meeting at the centre of the X; each one hinges on its own edge.
@@ -91,7 +91,7 @@ export default function WeddingInvitation() {
   const playMusic = () => {
     const el = audio.current;
     if (!el) return;
-    el.volume = 0.6;
+    el.volume = 1; // gentle level is baked into the clip, since iOS ignores volume
     el.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
   };
 
