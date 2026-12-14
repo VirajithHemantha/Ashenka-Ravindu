@@ -582,9 +582,9 @@
 /* guest name written on the dotted line of the printed card */
 .card-guest-line {
   position: absolute;
-  left: 47.6%;
-  right: 5.6%;
-  bottom: 76.7%;
+  left: 43.3%;
+  right: 5.4%;
+  bottom: 77.1%;
   text-align: center;
   white-space: nowrap;
   line-height: 1.2;

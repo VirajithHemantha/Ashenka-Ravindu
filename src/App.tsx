@@ -62,7 +62,7 @@ function Monogram() {
 function Card({ guestName, onRsvp }: { guestName: string | null; onRsvp?: () => void }) {
   return (
     <div className="card-paper card-image">
-      <img src="/images/invitation-card.png?v=2" alt={`${INVITATION.couple.first} & ${INVITATION.couple.second} wedding invitation`} draggable={false} />
+      <img src="/images/invitation-card.png?v=3" alt={`${INVITATION.couple.first} & ${INVITATION.couple.second} wedding invitation`} draggable={false} />
       {guestName && (
         <p className="card-guest-line" style={{ fontSize: `${Math.min(3.4, 58 / guestName.length)}cqw` }}>
           {guestName}
