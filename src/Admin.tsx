@@ -36,13 +36,15 @@ function buildMessage(displayName: string, link: string): string {
   return [
     `Dear ${displayName},`,
     "",
-    `With joy in our hearts, we invite you to celebrate the wedding of ${first} & ${second} 💍`,
+    "Some moments are even more special when shared with the people we hold close to our hearts. 🤍",
     "",
-    "Please open your invitation here:",
+    "As we begin our forever, it would make us so happy to have you there celebrating with us. 💍",
+    "",
+    "Please find our invitation here:",
     link,
     "",
-    "With love,",
-    `${first} & ${second}`,
+    "With all our love,",
+    `${first} & ${second} 💕`,
   ].join("\n");
 }
 
